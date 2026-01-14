@@ -1,9 +1,9 @@
-Project Overview
+📌 Project Overview
 
 This project demonstrates how to use Terraform to provision AWS infrastructure and deploy WordPress on an EC2 instance using Infrastructure as Code (IaC).
 Terraform automates the creation, management, and deletion of AWS resources in a reliable and repeatable way.
 
-Technologies Used
+🛠️ Technologies Used
 
 Terraform
 
@@ -23,7 +23,7 @@ AWS CLI
 
 Git
 
-Project Structure
+📁 Project Structure
 terraform-aws-wordpress/
 │── main.tf
 │── variables.tf
@@ -32,7 +32,7 @@ terraform-aws-wordpress/
 │── outputs.tf
 │── README.md
 
-Prerequisites
+✅ Prerequisites
 
 Before starting, make sure you have:
 
@@ -46,12 +46,12 @@ Terraform installed
 
 Git installed
 
-Verify Installations
+🔹 Verify Installations
 aws --version
 terraform --version
 git --version
 
-Step 1: Configure AWS CLI
+🔐 Step 1: Configure AWS CLI
 
 Configure AWS credentials using:
 
@@ -70,7 +70,7 @@ Output format (json)
 
 This step allows Terraform to authenticate with AWS.
 
-Step 2: Initialize Terraform
+🚀 Step 2: Initialize Terraform
 terraform init
 
 
@@ -82,7 +82,7 @@ Initializes Terraform working directory
 
 Prepares backend and plugins
 
-Step 3: Validate Terraform Configuration
+🔍 Step 3: Validate Terraform Configuration
 terraform validate
 
 
@@ -94,7 +94,7 @@ Verifies configuration is correct
 
 Finds errors before deployment
 
-Step 4: Preview Infrastructure Changes
+📐 Step 4: Preview Infrastructure Changes
 terraform plan
 
 
@@ -106,7 +106,7 @@ No resources are created at this stage
 
 Helps avoid mistakes before applying
 
-Step 5: Create AWS Infrastructure
+✅ Step 5: Create AWS Infrastructure
 terraform apply
 
 
@@ -128,7 +128,7 @@ Launch EC2 instance
 
 Install WordPress automatically
 
-Step 6: Access WordPress Website
+🌍 Step 6: Access WordPress Website
 
 After successful deployment:
 
@@ -141,7 +141,7 @@ http://<EC2_PUBLIC_IP>/wordpress
 
 Complete WordPress setup from the browser.
 
-Step 7: Destroy Infrastructure (Very Important)
+🧹 Step 7: Destroy Infrastructure (Very Important)
 
 To avoid AWS charges:
 
@@ -152,7 +152,7 @@ Type yes when prompted.
 
 This will delete all AWS resources created by Terraform.
 
-Key Learning Outcomes
+📌 Key Learning Outcomes
 
 Terraform workflow (init → validate → plan → apply → destroy)
 
