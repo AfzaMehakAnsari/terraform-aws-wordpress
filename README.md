@@ -1,29 +1,27 @@
-📌 Project Overview
+##  Project Overview
 
-This project demonstrates how to use Terraform to provision AWS infrastructure and deploy WordPress on an EC2 instance using Infrastructure as Code (IaC).
+This project demonstrates how to use **Terraform** to provision AWS infrastructure and deploy **WordPress on an EC2 instance** using **Infrastructure as Code (IaC)**.
 Terraform automates the creation, management, and deletion of AWS resources in a reliable and repeatable way.
 
-🛠️ Technologies Used
+---
 
-Terraform
+##  Technologies Used
 
-AWS EC2
+* Terraform
+* AWS EC2
+* AWS VPC
+* Amazon Linux 2
+* WordPress
+* Apache Web Server
+* MariaDB (MySQL)
+* AWS CLI
+* Git
 
-AWS VPC
+---
 
-Amazon Linux 2
+##  Project Structure
 
-WordPress
-
-Apache Web Server
-
-MariaDB (MySQL)
-
-AWS CLI
-
-Git
-
-📁 Project Structure
+```
 terraform-aws-wordpress/
 │── main.tf
 │── variables.tf
@@ -31,135 +29,144 @@ terraform-aws-wordpress/
 │── provider.tf
 │── outputs.tf
 │── README.md
+```
 
-✅ Prerequisites
+---
+
+##  Prerequisites
 
 Before starting, make sure you have:
 
-AWS Account
+1. AWS Account
+2. IAM User with EC2, VPC permissions
+3. AWS CLI installed
+4. Terraform installed
+5. Git installed
 
-IAM User with EC2, VPC permissions
+###  Verify Installations
 
-AWS CLI installed
-
-Terraform installed
-
-Git installed
-
-🔹 Verify Installations
+```bash
 aws --version
 terraform --version
 git --version
+```
 
-🔐 Step 1: Configure AWS CLI
+---
+
+##  Step 1: Configure AWS CLI
 
 Configure AWS credentials using:
 
+```bash
 aws configure
-
+```
 
 You will enter:
 
-AWS Access Key ID
-
-AWS Secret Access Key
-
-Default region (e.g. us-east-1)
-
-Output format (json)
+* AWS Access Key ID
+* AWS Secret Access Key
+* Default region (e.g. `us-east-1`)
+* Output format (`json`)
 
 This step allows Terraform to authenticate with AWS.
 
-🚀 Step 2: Initialize Terraform
+---
+
+##  Step 2: Initialize Terraform
+
+```bash
 terraform init
+```
 
+**What this does:**
 
-What this does:
+* Downloads AWS provider
+* Initializes Terraform working directory
+* Prepares backend and plugins
 
-Downloads AWS provider
+---
 
-Initializes Terraform working directory
+##  Step 3: Validate Terraform Configuration
 
-Prepares backend and plugins
-
-🔍 Step 3: Validate Terraform Configuration
+```bash
 terraform validate
+```
 
+**Purpose:**
 
-Purpose:
+* Checks syntax
+* Verifies configuration is correct
+* Finds errors before deployment
 
-Checks syntax
+---
 
-Verifies configuration is correct
+##  Step 4: Preview Infrastructure Changes
 
-Finds errors before deployment
-
-📐 Step 4: Preview Infrastructure Changes
+```bash
 terraform plan
+```
 
+**Purpose:**
 
-Purpose:
+* Shows what AWS resources will be created
+* No resources are created at this stage
+* Helps avoid mistakes before applying
 
-Shows what AWS resources will be created
+---
 
-No resources are created at this stage
+##  Step 5: Create AWS Infrastructure
 
-Helps avoid mistakes before applying
-
-✅ Step 5: Create AWS Infrastructure
+```bash
 terraform apply
+```
 
-
-Review the plan
-
-Type yes to confirm
+* Review the plan
+* Type `yes` to confirm
 
 Terraform will now:
 
-Create VPC
+* Create VPC
+* Create Subnet
+* Attach Internet Gateway
+* Configure Security Groups
+* Launch EC2 instance
+* Install WordPress automatically
 
-Create Subnet
+---
 
-Attach Internet Gateway
-
-Configure Security Groups
-
-Launch EC2 instance
-
-Install WordPress automatically
-
-🌍 Step 6: Access WordPress Website
+##  Step 6: Access WordPress Website
 
 After successful deployment:
 
-Copy the EC2 Public IP
+* Copy the **EC2 Public IP**
+* Open browser and visit:
 
-Open browser and visit:
-
+```
 http://<EC2_PUBLIC_IP>/wordpress
-
+```
 
 Complete WordPress setup from the browser.
 
-🧹 Step 7: Destroy Infrastructure (Very Important)
+---
+
+##  Step 7: Destroy Infrastructure (Very Important)
 
 To avoid AWS charges:
 
+```bash
 terraform destroy
+```
 
+Type `yes` when prompted.
 
-Type yes when prompted.
+This will delete **all AWS resources** created by Terraform.
 
-This will delete all AWS resources created by Terraform.
+---
 
-📌 Key Learning Outcomes
+##  Key Learning Outcomes
 
-Terraform workflow (init → validate → plan → apply → destroy)
-
-AWS Infrastructure as Code
-
-EC2 automation
-
-Secure cloud deployment
-
-Cost management using destroy command
+* Terraform workflow (init → validate → plan → apply → destroy)
+* AWS Infrastructure as Code
+* EC2 automation
+* Secure cloud deployment
+* Cost management using destroy command
